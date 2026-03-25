@@ -1,0 +1,60 @@
+# Central configuration for the BML (Bipartite Matching Learning) pipeline
+# All paths and parameters for reproducible execution
+
+
+experiment:
+  name: "BML_sorting"
+  seed: 42
+  device: "cuda"
+
+data:
+  n_numbers: 5
+  prob_inc: 1.0
+  batch_size: 10
+  train_size: 10
+  test_set_size: 1
+  min_range_test: 0.0
+  max_range_test: 1.0
+
+model:
+  n_units: 32 #hidden layer width of encoding network
+  keep_prob: 1.0
+  samples_per_batch: 5 # noise samples per eta representation
+
+noise:
+  training_noise_factor: true
+  noise_type: "gumbel"
+  epsilon: 12
+  eps_0: 1.0
+  min_eps: 0.0001
+  anneal_rate: 1.0e-5
+
+optimizer:
+  mu_lr: 0.1
+  sigma_lr: 1.0e-6
+  eps: 1.0e-8
+
+training:
+  n_epochs: 2000
+  early_stop_patience: 50
+
+loss:
+  lambda_l2: 1.0
+  lambda_perm: 0.1
+
+convnext:
+  in_channels: 3
+  num_classes: 5
+  depths: [3, 3, 9, 3]
+  dims: [96, 192, 384, 768]
+  drop_path_rate: 0.0
+  layer_scale_init_value: 1.0e-6
+  head_init_scale: 1.0
+  pretrained: true
+
+paths:
+  model_dir: "Model_pkls"
+  reports_dir: "Reports"
+  log_file: "Reports/training_log.txt"
+  test_log_file: "Reports/Direct_bipartite_matching_signal-to-noise_log.txt"
+

@@ -1,4 +1,3 @@
-
 import os
 import torch
 import numpy as np
@@ -46,10 +45,10 @@ def main():
     test_performance_file = os.path.join('Reports', 'Direct_bipartite_matching_signal-to-noise_log.txt')
 
     train_set= BML_ops.uniform_ordered_sample(batch_size, n_numbers, prob_inc, 0, 1)
-    direct_permute= BML.Direct_Perrmutation(params)
+    direct_permute= BML.Direct_Permutation(params)
 
     train_loss_history, epoch_history, sigma_history= direct_permute.train_model(train_set)
-    trained_direct_permute= BML.Direct_Perrmutation(params)
+    trained_direct_permute= BML.Direct_Permutation(params)
     trained_direct_permute.perm_encoder.load_state_dict(torch.load(os.path.join(BML.trained_models_path, str(n_numbers) + '_' + str(samples_per_num_train) + '_' + 'best_state_dict.pkl')))
 
     test_iter= 0
