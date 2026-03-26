@@ -265,24 +265,7 @@ print(results["test_metrics"])
 ---
 
 ## Known Bugs Fixed
-
-The following bugs were identified in the original source files and corrected in this codebase:
-
-| File | Bug | Fix |
-|---|---|---|
-| `__init__.py` | `prb_inc` key typo | Renamed to `prob_inc` |
-| `__init__.py` | `samples_per_train` key mismatch | Renamed to `samples_per_num_train` to match `BML.py` |
-| `__init__.py` | `n_spochs` typo | Renamed to `n_epochs` |
-| `BML.py` | `.detech()` typo | Corrected to `.detach()` |
-| `BML.py` | `trained_models_path` variable name | Renamed to `trained_model_path` to match module-level definition |
-| `BML.py` | `build_l2s_loss` call | Renamed to `build_l2_loss` to match the method definition |
-| `BML.py` | `direction_encoder_gradient_calculate` call | Renamed to `calculate_direction_encoder_gradient` |
-| `BML.py` | `torch.nn.function.one_hot` | Corrected to `torch.nn.functional.one_hot` |
-| `BML.py` | `eval_ordered(repeat_factor, 1)` called as a function | Corrected to `eval_ordered.repeat(repeat_factor, 1)` |
-| `BML.py` | `evaluate()` passes wrong argument count to `build_l2_loss` | Corrected argument order and count |
-| `BML_ops.py` | `x.ndiim` typo inside `kendall_tau` | Corrected to `x.ndim` |
-
----
+___________________________________________________________________________________
 
 ## Optional ConvNext Backbone
 
